@@ -62,6 +62,11 @@ const fileSystem = {
                         type: 'file',
                         icon: 'img/gallery.png',
                         action: 'openIAGallery'
+                    },
+                    'Quelques photos...': {
+                        type: 'file',
+                        icon: 'img/camera.png',
+                        action: 'openPersonalGallery'
                     }
                 }
             },
@@ -507,6 +512,10 @@ function openIAGallery() {
     }
 }
 
+function openPersonalGallery() {
+    openModal('personal-gallery-modal');
+}
+
 /**
  * Open a PDF document from file metadata
  */
@@ -770,6 +779,7 @@ window.openQualifR = openQualifR;
 window.openSophiscope = openSophiscope;
 window.openIGI = openIGI;
 window.openIAGallery = openIAGallery;
+window.openPersonalGallery = openPersonalGallery;
 window.openPdfDocument = openPdfDocument;
 window.openPdfReader = openPdfReader;
 window.closePdfReader = closePdfReader;

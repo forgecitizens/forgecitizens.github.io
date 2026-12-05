@@ -38,17 +38,8 @@
     <meta name="theme-color" content="#0a0a0a">
     
     <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/boot-sequence.css">
 </head>
 <body>
-    <!-- Boot Sequence Overlay (hidden by default for crawlers, shown by JS) -->
-    <div id="boot-overlay" class="boot-overlay" style="display: none;" aria-hidden="true">
-        <div class="boot-screen">
-            <div class="boot-terminal" id="boot-terminal"></div>
-            <div class="boot-cursor"></div>
-        </div>
-    </div>
-
     <div class="desktop" id="desktop">
         <!-- Desktop Icons -->
         <div class="desktop-icon" style="top: 20px; left: 20px;" data-modal="file-explorer" data-folder-path="Programmes">
@@ -99,6 +90,7 @@
         <div class="start-menu-item" onclick="openQualifR()"><img src="assets/qualif'R/letter-q.png" alt="" class="start-menu-icon">Qualif'R</div>
         <div class="start-menu-item" onclick="openMapper()"><img src="assets/mapper-game/mapper_icon.png" alt="" class="start-menu-icon">Mapper</div>
         <div class="start-menu-item" onclick="openSophiscope()"><img src="img/sophiscope.png" alt="" class="start-menu-icon">Sophiscope</div>
+        <div class="start-menu-item" onclick="openPersonalGallery()"><img src="img/camera.png" alt="" class="start-menu-icon">Quelques photos...</div>
         <div class="start-menu-separator"></div>
         <div class="start-menu-item" data-modal="calendar">📅 Calendrier</div>
         <div class="start-menu-item" id="radioMenuItem" onclick="openRadio()"><img src="img/cassette.png" alt="" class="start-menu-icon">Radio</div>
@@ -1104,6 +1096,24 @@
         <div class="window-resize-handle" aria-hidden="true"></div>
     </div>
 
+    <div class="window" id="personal-gallery-modal" role="dialog" aria-modal="true" aria-labelledby="personal-gallery-title">
+        <div class="window-titlebar">
+            <div class="window-title" id="personal-gallery-title">📷 Quelques photos...</div>
+            <div class="window-controls">
+                <div class="window-button" onclick="minimizeModal('personal-gallery-modal')" aria-label="Réduire">_</div>
+                <div class="window-button" onclick="maximizeModal('personal-gallery-modal')" aria-label="Agrandir">□</div>
+                <div class="window-button" onclick="closeModal('personal-gallery-modal')" aria-label="Fermer">×</div>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="window-content" id="personal-gallery-content"></div>
+        </div>
+        <div class="window-footer">
+            <div class="status-text">📂 Chargement des photos...</div>
+        </div>
+        <div class="window-resize-handle" aria-hidden="true"></div>
+    </div>
+
     <div class="window" id="ia-articles-modal" role="dialog" aria-modal="true" aria-labelledby="ia-articles-title">
         <div class="window-titlebar">
             <div class="window-title" id="ia-articles-title">📚 Vulgarisation IA générative</div>
@@ -1405,9 +1415,6 @@
             scientifique indépendante, proposant des réflexions sur la cosmologie et d'autres domaines de recherche exploratoire.
         </p>
     </aside>
-
-    <!-- Boot sequence (deferred, non-blocking) -->
-    <script defer src="assets/js/features/bootSequence.js"></script>
 
     <!-- Load modules in dependency order -->
     <script defer src="assets/js/core/variables.js"></script>

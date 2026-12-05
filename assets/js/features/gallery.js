@@ -45,6 +45,16 @@ const GalleryModule = (function() {
      * @returns {Promise<Object>} - Métadonnées de la galerie/collection
      */
     async function loadGalleryData(galleryId) {
+        if (galleryId === 'personal') {
+            try {
+                const response = await fetch('/img/Personal_albums/gallery.json');
+                if (!response.ok) throw new Error('Personal gallery not found');
+                return await response.json();
+            } catch (error) {
+                console.error('Error loading gallery:', error);
+                return null;
+            }
+        }
         const encodedPath = encodeGalleryPath(galleryId);
         
         // Essayer d'abord collection.json (pour les collections parent)
@@ -82,6 +92,9 @@ const GalleryModule = (function() {
      * @returns {string} - URL de l'image
      */
     function getImageUrl(galleryId, imageId, size = 'medium') {
+        if (galleryId === 'personal') {
+            return `/img/Personal_albums/${encodeURIComponent(imageId)}.jpeg`;
+        }
         const encodedPath = encodeGalleryPath(galleryId);
         return `${config.basePath}${encodedPath}/${size}/${imageId}.webp`;
     }
@@ -208,13 +221,13 @@ const GalleryModule = (function() {
                 folder.addEventListener('click', () => {
                     // Ajouter la collection à la pile avant d'ouvrir la sous-galerie
                     state.navigationStack.push({ type: 'collection', id: collectionId, data: data });
-                    openGalleryGrid(container, subGalleryId, collectionId);
+                    openGalleryGrid(container, subGalleryId);
                 });
                 foldersContainer.appendChild(folder);
             }
         }
         
-        updateFooter(`🗂️ ${data.subGalleries.length} collection(s) dans "${data.title}"`);
+        updateFooter(container, `🗂️ ${data.subGalleries.length} collection(s) dans "${data.title}"`);
     }
 
     /**
@@ -222,12 +235,12 @@ const GalleryModule = (function() {
      * @param {HTMLElement} container - Conteneur de la vue
      * @param {string} galleryId - ID de la galerie
      */
-    async function openGalleryGrid(container, galleryId) {
+    async function openGalleryGrid(container, galleryId, standalone = false) {
         const data = await loadGalleryData(galleryId);
-        if (!data) return;
-
-        state.currentGallery = galleryId;
-        state.images = data.images;
+        if (!data) {
+            container.textContent = 'Impossible de charger la galerie.';
+            return;
+        }
 
         // Jouer le son de clic
         if (typeof playClickSound === 'function') {
@@ -241,11 +254,11 @@ const GalleryModule = (function() {
             : '← Retour aux collections';
 
         container.innerHTML = `
-            <div class="gallery-header">
+            ${standalone ? '' : `<div class="gallery-header">
                 <button class="gallery-back-btn" id="gallery-back">
                     ${backLabel}
                 </button>
-            </div>
+            </div>`}
             <div class="gallery-intro">
                 <h3 class="gallery-title">${data.title}</h3>
                 <p class="gallery-subtitle">${data.subtitle || ''}</p>
@@ -255,7 +268,8 @@ const GalleryModule = (function() {
         `;
 
         // Bouton retour - naviguer vers le parent approprié
-        container.querySelector('#gallery-back').addEventListener('click', () => {
+        const backButton = container.querySelector('#gallery-back');
+        if (backButton) backButton.addEventListener('click', () => {
             if (typeof playClickSound === 'function') playClickSound();
             
             const nav = state.navigationStack.pop();
@@ -285,20 +299,23 @@ const GalleryModule = (function() {
                     decoding="async"
                 >
             `;
-            item.addEventListener('click', () => openViewer(container, index));
+            item.addEventListener('click', () => openViewer(galleryId, data.images, index));
             grid.appendChild(item);
         });
 
         // Mettre à jour le footer
-        updateFooter(`📷 ${data.images.length} image(s) dans "${data.title}"`);
+        updateFooter(container, `📷 ${data.images.length} image(s) dans "${data.title}"`);
     }
 
     /**
      * Ouvre le viewer d'images
-     * @param {HTMLElement} container - Conteneur parent
+     * @param {string} galleryId - ID de la galerie
+     * @param {Array} images - Images de la galerie
      * @param {number} index - Index de l'image à afficher
      */
-    function openViewer(container, index) {
+    function openViewer(galleryId, images, index) {
+        state.currentGallery = galleryId;
+        state.images = images;
         state.currentImageIndex = index;
         state.isViewerOpen = true;
 
@@ -513,8 +530,8 @@ const GalleryModule = (function() {
     /**
      * Met à jour le footer de la fenêtre
      */
-    function updateFooter(text) {
-        const modal = document.getElementById('ia-gallery-modal');
+    function updateFooter(container, text) {
+        const modal = container.closest('.window');
         if (modal) {
             const footer = modal.querySelector('.status-text');
             if (footer) {
@@ -535,12 +552,24 @@ const GalleryModule = (function() {
             return;
         }
 
+        state.navigationStack = [];
         renderCollectionsView(container, galleries);
+    }
+
+    function initPersonal(containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) {
+            console.error('Gallery container not found:', containerId);
+            return;
+        }
+
+        openGalleryGrid(container, 'personal', true);
     }
 
     // API publique
     return {
         init,
+        initPersonal,
         loadGalleryData,
         openGalleryGrid,
         closeViewer

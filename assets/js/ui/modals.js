@@ -63,6 +63,8 @@ function openModal(modalId, htmlFile = null, title = null, width = null, height 
                     'archives-impossibles'
                 ]);
             }, 100);
+        } else if (modalId === 'personal-gallery-modal' && typeof GalleryModule !== 'undefined') {
+            GalleryModule.initPersonal('personal-gallery-content');
         }
     } else {
         console.error('Modal not found:', modalId);
