@@ -15,6 +15,15 @@
     { "id": "4444", "caption": "Berlin, comptoir de l'instant. Par-delà la barrière des langues, la bienveillance universelle d'un hôte qui sait dire bienvenue." },
     { "id": "2111", "caption": "Que reste-t-il de nos courses effrénées quand le corps choisit enfin de s'allonger, épousant la poussière et la simplicité du monde ?" },
     { "id": "4566", "caption": "On finit par croire que les murs sont infranchissables uniquement parce qu'on a cessé de lever la tête." },
-    { "id": "5579", "caption": "Et si l'audace consistait simplement à marcher droit devant soi, insouciant des murs qui nous entourent, le cœur grand ouvert sur l'immensité ?" }
-  ]
+    { "id": "5579", "caption": "Et si l'audace consistait simplement à marcher droit devant soi, insouciant des murs qui nous entourent, le cœur grand ouvert sur l'    immensité ?" },
+        { "id": "0001", "caption": "La force calme de celles qui ont tout vu passer." },
+        { "id": "0002", "caption": "Trente-six ans plus tard, l'osier garde la forme des premiers souffles, là où la mémoire n'existait pas encore mais où tout a commencé." },
+        { "id": "0003", "caption": "Une éclaboussure de rouge au cœur du gris mécanique : l'humain qui garde sa ligne là où tout semble aligné en série." },
+        { "id": "0004", "caption": "Parfois il ne faut pas lutter contre le mouvement, juste l'épouser." },
+        { "id": "0005", "caption": "Il faut laisser au jeu le soin d'inventer sa propre liberté." },
+        { "id": "0007", "caption": "Barcelone, strates de façades. Proximité sans fusion." },
+        { "id": "0008", "caption": "Je ne photographie pas Antibes pour la découvrir, mais pour retenir une seconde de plus ce qui me semble déjà parfait." },
+        { "id": "0009", "caption": "Antibes au lever du jour. Une autre occasion d'apprendre." },
+        { "id": "0010", "caption": "L'œil du photographe improvise comme le jazz : il ne force rien, il attend le reflet qui fait basculer la scène." },
+        { "id": "0011", "caption": "L'écorce garde les sillons du passé, mais la cime cherche toujours l'ouverture vers le bleu." }  ]
 }
