@@ -101,6 +101,8 @@ function updateTaskbar() {
     // Trouver la modale active (visible)
     const activeModal = document.querySelector('.modal.show, .window.show');
     if (activeModal && activeModal.id) {
+        // Une fenêtre rouverte n'est plus réduite : évite un bouton en double
+        minimizedWindows = minimizedWindows.filter(w => w.id !== activeModal.id);
         const title = typeof getModalTitle === 'function' ? getModalTitle(activeModal) : activeModal.id;
         allWindows.push({ id: activeModal.id, title: title, isActive: true });
     }

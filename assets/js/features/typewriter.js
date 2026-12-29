@@ -1267,11 +1267,7 @@ function acceptTypewriterSoundOptions() {
  * Close the sound options popup
  */
 function closeTypewriterSoundOptions() {
-    const popup = document.getElementById('typewriter-sound-options');
-    if (popup) {
-        popup.classList.remove('show');
-        popup.style.display = 'none';
-    }
+    closeModal('typewriter-sound-options');
 }
 
 /**

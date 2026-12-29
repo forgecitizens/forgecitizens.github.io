@@ -33,6 +33,11 @@ function openModal(modalId, htmlFile = null, title = null, width = null, height 
         // Sizing moderne pour les nouvelles fenêtres
         if (isNewWindow) {
             applyModernWindowSizing(modal, width, height);
+        } else if (modalId === 'file-explorer-modal') {
+            // Une fenêtre rouverte depuis la barre des tâches n'est plus agrandie
+            modal.style.width = '';
+            renderFolderContents();
+            fitFolderExplorerWindow(true);
         } else {
             // Ancien système de sizing pour rétrocompatibilité
             applyLegacyModalSizing(modal, width, height);
@@ -420,6 +425,11 @@ function closeModal(modalId) {
             }
         }
         
+        // Cas spécial : couper la radio, quel que soit le mode de fermeture (× ou Échap)
+        if (modalId === 'radio-popup' && typeof radioPause === 'function') {
+            radioPause();
+        }
+        
         // Cas spécial : retirer le backdrop blur de la machine à écrire
         if (modalId === 'typewriter-modal') {
             const backdrop = document.getElementById('typewriter-backdrop');
@@ -469,12 +479,16 @@ function maximizeModal(modalId) {
     
     const modal = document.getElementById(modalId);
     if (modal) {
-        if (modal.style.width === '100vw') {
+        if (modal.style.width === '100vw' && modalId === 'file-explorer-modal') {
+            modal.style.width = '';
+            fitFolderExplorerWindow(true);
+        } else if (modal.style.width === '100vw') {
             modal.style.width = '400px';
             modal.style.height = '300px';
             modal.style.left = '50px';
             modal.style.top = '50px';
         } else {
+            modal.style.maxHeight = 'none';
             modal.style.width = '100vw';
             modal.style.height = 'calc(100vh - 28px)';
             modal.style.left = '0';

@@ -280,6 +280,7 @@ function renderFolderContents() {
                 <p>Ce dossier est vide</p>
             </div>
         `;
+        fitFolderExplorerWindow();
         return;
     }
     
@@ -328,6 +329,33 @@ function renderFolderContents() {
             }
         });
     });
+    
+    fitFolderExplorerWindow();
+}
+
+/**
+ * Size the explorer window according to the number of icons it displays
+ */
+function fitFolderExplorerWindow(recenter = false) {
+    const modal = document.getElementById('file-explorer-modal');
+    if (!modal || modal.style.width === '100vw') return;
+    
+    const count = Object.keys(getFolderContents()).length;
+    const columns = count <= 4 ? count : Math.min(6, Math.ceil(Math.sqrt(count * 2)));
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight - 28;
+    // 88px per grid column (icon + gap), 26px of borders and padding
+    const width = Math.min(Math.max(300, columns * 88 + 26), screenWidth - 16);
+    
+    modal.style.width = width + 'px';
+    modal.style.height = 'auto';
+    modal.style.maxHeight = (screenHeight - 16) + 'px';
+    
+    const height = modal.offsetHeight;
+    const left = recenter ? (screenWidth - width) / 2 : Math.min(modal.offsetLeft, screenWidth - width);
+    const top = recenter ? (screenHeight - height) * 0.4 : Math.min(modal.offsetTop, screenHeight - height);
+    modal.style.left = Math.max(0, Math.floor(left)) + 'px';
+    modal.style.top = Math.max(0, Math.floor(top)) + 'px';
 }
 
 /**
@@ -461,11 +489,11 @@ function addFile(path, name, icon = '📄', data = {}) {
 }
 
 /**
- * Open the Mapper game in a new page
+ * Open the Mapper game in a new tab
  */
 function openMapper() {
     console.log('🗺️ Opening Mapper game...');
-    window.location.href = '/mapper/';
+    window.open('/mapper/', '_blank');
 }
 
 /**

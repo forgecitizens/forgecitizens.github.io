@@ -1432,6 +1432,11 @@
         #file-explorer-modal {
             display: none;
             flex-direction: column;
+            min-height: 0;
+        }
+        
+        #file-explorer-modal .folder-content {
+            min-height: 0;
         }
         
         #file-explorer-modal.show {

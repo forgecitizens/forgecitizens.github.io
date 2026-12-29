@@ -298,13 +298,7 @@ function openRadio() {
  * Close the radio popup
  */
 function closeRadio() {
-    const popup = document.getElementById('radio-popup');
-    if (popup) {
-        popup.classList.remove('show');
-        popup.style.display = 'none';
-    }
-    // Stop playback when closing
-    radioPause();
+    closeModal('radio-popup');
 }
 
 /**
