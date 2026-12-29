@@ -82,6 +82,19 @@ const fileSystem = {
                         title: 'Comment une société devient cyberpunk (mars 2026)'
                     }
                 }
+            },
+            'Pensées': {
+                type: 'folder',
+                icon: 'img/pensees.png',
+                children: {
+                    'Pensées mensuelles - Décembre 2026': {
+                        type: 'file',
+                        icon: 'img/pdf.png',
+                        action: 'openPdfDocument',
+                        url: '/articles/Pensées mensuelles - Decembre 2026.pdf',
+                        title: 'Pensées mensuelles - Décembre 2026'
+                    }
+                }
             }
         }
     }
@@ -341,7 +354,7 @@ function fitFolderExplorerWindow(recenter = false) {
     if (!modal || modal.style.width === '100vw') return;
     
     const count = Object.keys(getFolderContents()).length;
-    const columns = count <= 4 ? count : Math.min(6, Math.ceil(Math.sqrt(count * 2)));
+    const columns = count <= 5 ? count : Math.min(6, Math.ceil(Math.sqrt(count * 2)));
     const screenWidth = window.innerWidth;
     const screenHeight = window.innerHeight - 28;
     // 88px per grid column (icon + gap), 26px of borders and padding
